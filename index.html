@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07051a">
+<title>Thai Untuk Pelajar Malaysia | Belajar Bahasa Thai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --primary:#6d28d9;
+  --primary-2:#8b5cf6;
+  --primary-3:#a78bfa;
+  --accent:#f59e0b;
+  --accent-2:#fbbf24;
+  --rose:#fb7185;
+  --emerald:#10b981;
+  --cyan:#22d3ee;
+  --bg:#07051a;
+  --bg-2:#0f0b2e;
+  --surface:rgba(255,255,255,.06);
+  --surface-solid:rgba(255,255,255,.08);
+  --text:#f4f1ff;
+  --text-soft:#b9b3dd;
+  --text-mute:#7c77a6;
+  --border:rgba(167,139,250,.22);
+  --shadow-sm:0 2px 10px rgba(0,0,0,.35);
+  --shadow-md:0 14px 40px rgba(0,0,0,.45);
+  --shadow-lg:0 30px 80px rgba(0,0,0,.55);
+  --grad:linear-gradient(135deg,#6d28d9 0%,#8b5cf6 40%,#f472b6 100%);
+  --grad-accent:linear-gradient(135deg,#f59e0b,#fb7185);
+  --radius-sm:14px;
+  --radius:22px;
+  --radius-lg:32px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --maxw:1200px;
+}
+html[data-theme="light"]{
+  --bg:#f7f5ff;--bg-2:#ffffff;
+  --surface:rgba(255,255,255,.72);--surface-solid:#ffffff;
+  --text:#1e1b3a;--text-soft:#5b5680;--text-mute:#8b86ad;
+  --border:rgba(109,40,217,.14);
+  --shadow-sm:0 2px 8px rgba(109,40,217,.08);
+  --shadow-md:0 12px 32px rgba(109,40,217,.12);
+  --shadow-lg:0 24px 60px rgba(109,40,217,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Noto Sans Thai','Inter',system-ui,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7;
+  overflow-x:hidden;min-height:100vh;position:relative;
+  transition:background .5s var(--ease),color .5s var(--ease);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+::selection{background:var(--primary-3);color:#fff}
+
+/* ============================================================
+   LATAR BELAKANG PREMIUM
+   ============================================================ */
+.bg-stage{
+  position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(1200px 800px at 10% 0%, rgba(109,40,217,.35), transparent 60%),
+    radial-gradient(1000px 700px at 90% 10%, rgba(244,114,182,.22), transparent 60%),
+    radial-gradient(900px 800px at 50% 100%, rgba(34,211,238,.18), transparent 60%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
+  transition:background .5s var(--ease);
+}
+html[data-theme="light"] .bg-stage{
+  background:
+    radial-gradient(1200px 800px at 10% 0%, rgba(139,92,246,.18), transparent 60%),
+    radial-gradient(1000px 700px at 90% 10%, rgba(244,114,182,.14), transparent 60%),
+    radial-gradient(900px 800px at 50% 100%, rgba(34,211,238,.12), transparent 60%),
+    linear-gradient(180deg,#f7f5ff 0%,#ffffff 100%);
+}
+.bg-orbs{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;
+  mix-blend-mode:screen;animation:orbFloat 18s ease-in-out infinite;
+}
+html[data-theme="light"] .orb{mix-blend-mode:multiply;opacity:.35}
+.orb-1{width:460px;height:460px;top:-140px;left:-120px;
+  background:radial-gradient(circle at 30% 30%,#8b5cf6,#6d28d9 60%,transparent 70%)}
+.orb-2{width:380px;height:380px;top:20%;right:-120px;
+  background:radial-gradient(circle at 30% 30%,#f472b6,#fb7185 60%,transparent 70%);
+  animation-delay:-4s}
+.orb-3{width:420px;height:420px;bottom:-160px;left:20%;
+  background:radial-gradient(circle at 30% 30%,#22d3ee,#3b82f6 60%,transparent 70%);
+  animation-delay:-8s}
+@keyframes orbFloat{
+  0%,100%{transform:translate(0,0) scale(1)}
+  25%{transform:translate(60px,-40px) scale(1.1)}
+  50%{transform:translate(-40px,50px) scale(.95)}
+  75%{transform:translate(30px,30px) scale(1.05)}
+}
+.bg-grid{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:
+    linear-gradient(rgba(167,139,250,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167,139,250,.08) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at center,#000 40%,transparent 85%);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 40%,transparent 85%);
+}
+#particleCanvas{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.7}
+.container{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:24px}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar{
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  background:rgba(15,11,46,.55);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s,background .5s;
+}
+html[data-theme="light"] .navbar{background:rgba(255,255,255,.65)}
+.navbar.scrolled{box-shadow:var(--shadow-md)}
+.nav-container{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;height:70px;
+}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.logo-icon{
+  font-size:1.4rem;display:grid;place-items:center;
+  width:40px;height:40px;border-radius:12px;background:var(--grad);
+  box-shadow:0 8px 22px rgba(109,40,217,.5);
+  animation:floaty 4s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.logo-text{white-space:nowrap}
+.accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.theme-toggle{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  font-size:1.15rem;background:var(--surface);border:1px solid var(--border);
+  backdrop-filter:blur(10px);transition:.25s var(--ease);
+}
+.theme-toggle:hover{transform:translateY(-2px) rotate(15deg);box-shadow:var(--shadow-md)}
+.nav-toggle{
+  display:none;width:42px;height:42px;border-radius:12px;font-size:1.3rem;
+  background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(10px);
+}
+
+/* ============================================================
+   BOTTOM NAV (mobile-friendly) + TOP NAV LINKS
+   ============================================================ */
+.nav-links{display:none}
+@media (min-width:768px){
+  .nav-links{display:flex;align-items:center;gap:4px}
+  .nav-toggle{display:none!important}
+  .nav-links a{
+    padding:9px 14px;border-radius:11px;font-weight:500;font-size:.9rem;
+    color:var(--text-soft);transition:.25s var(--ease);position:relative;
+  }
+  .nav-links a:hover{color:var(--text);background:rgba(139,92,246,.14)}
+  .nav-links a.active{color:#fff;font-weight:700}
+  html[data-theme="light"] .nav-links a.active{color:var(--primary)}
+}
+@media (max-width:767px){
+  .nav-toggle{display:grid;place-items:center}
+}
+/* Bottom tab bar for mobile */
+.bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(15,11,46,.92);backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  grid-template-columns:repeat(6,1fr);gap:2px;
+}
+html[data-theme="light"] .bottom-nav{background:rgba(255,255,255,.95)}
+.bottom-nav button{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:8px 2px;border-radius:12px;font-size:.68rem;font-weight:600;
+  color:var(--text-mute);transition:.25s var(--ease);
+}
+.bottom-nav button .bn-emoji{font-size:1.3rem;line-height:1}
+.bottom-nav button.active{color:var(--primary-3);background:rgba(139,92,246,.14)}
+html[data-theme="light"] .bottom-nav button.active{color:var(--primary)}
+@media (max-width:767px){
+  .bottom-nav{display:grid}
+  body{padding-bottom:78px}
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;border-radius:16px;font-weight:700;font-size:.97rem;
+  transition:.3s var(--ease);white-space:nowrap;position:relative;overflow:hidden;
+}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 30px rgba(109,40,217,.5)}
+.btn-primary::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:translateX(-100%);transition:transform .6s;
+}
+.btn-primary:hover::before{transform:translateX(100%)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(109,40,217,.65)}
+.btn-outline{
+  background:var(--surface);color:var(--text);border:1.5px solid var(--border);
+  backdrop-filter:blur(10px);box-shadow:var(--shadow-sm);
+}
+.btn-outline:hover{transform:translateY(-3px);border-color:var(--primary-3)}
+.btn-light{background:#fff;color:var(--primary);box-shadow:var(--shadow-md)}
+.btn-light:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.btn-sm{padding:10px 18px;font-size:.86rem;border-radius:12px}
+
+/* ============================================================
+   PAGE SYSTEM (view switching)
+   ============================================================ */
+.page{display:none;animation:pageIn .5s var(--ease)}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{padding:60px 0 80px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;border-radius:99px;font-size:.82rem;font-weight:600;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--primary-3);backdrop-filter:blur(10px);
+  box-shadow:var(--shadow-sm);margin-bottom:20px;
+}
+html[data-theme="light"] .badge{color:var(--primary)}
+.hero h1{
+  font-family:'Playfair Display','Noto Sans Thai',serif;
+  font-size:clamp(2.1rem,5.2vw,3.8rem);line-height:1.12;font-weight:800;
+  letter-spacing:-.03em;margin-bottom:20px;
+}
+.gradient-text{
+  background:linear-gradient(120deg,#a78bfa,#f472b6,#22d3ee,#a78bfa);
+  background-size:300% auto;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shine 6s linear infinite;
+}
+@keyframes shine{to{background-position:300% center}}
+.hero-desc{font-size:1.04rem;color:var(--text-soft);max-width:520px;margin-bottom:30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column}
+.stat strong{
+  font-size:1.75rem;font-weight:800;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;line-height:1.1;
+}
+.stat span{font-size:.82rem;color:var(--text-mute);font-weight:500}
+
+.hero-visual{position:relative;height:420px;display:grid;place-items:center}
+.hero-card{
+  position:absolute;padding:18px 22px;border-radius:var(--radius);
+  background:var(--surface);backdrop-filter:blur(18px);
+  border:1px solid var(--border);box-shadow:var(--shadow-lg);
+  text-align:center;min-width:120px;
+  animation:floatCard 6s ease-in-out infinite;
+}
+.hero-card .card-emoji{font-size:2rem;display:block;margin-bottom:4px}
+.hero-card p{font-weight:800;font-size:1.05rem}
+.hero-card small{font-size:.74rem;color:var(--text-mute);font-family:'Inter',sans-serif}
+.card-1{top:10px;left:50%;transform:translateX(-50%);animation-delay:0s;animation-name:floatCard1}
+.card-2{top:140px;right:0;animation-delay:1.2s}
+.card-3{bottom:20px;left:8px;animation-delay:2.4s}
+@keyframes floatCard{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-14px) rotate(2deg)}
+}
+@keyframes floatCard1{
+  0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(-14px)}
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section{padding:70px 0;position:relative}
+.section-alt{background:linear-gradient(180deg,transparent,rgba(139,92,246,.05),transparent)}
+.section-header{text-align:center;margin-bottom:48px}
+.section-tag{
+  display:inline-block;padding:6px 14px;border-radius:99px;
+  font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(244,114,182,.15));
+  color:var(--primary-3);margin-bottom:12px;border:1px solid var(--border);
+}
+html[data-theme="light"] .section-tag{color:var(--primary)}
+.section-header h2{
+  font-family:'Playfair Display','Noto Sans Thai',serif;
+  font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:800;letter-spacing:-.02em;
+}
+
+/* Page header (inner pages) */
+.page-header{padding:50px 0 30px;text-align:center;
+  background:linear-gradient(180deg,transparent,rgba(139,92,246,.06))}
+.page-header h1{
+  font-family:'Playfair Display','Noto Sans Thai',serif;
+  font-size:clamp(1.7rem,3.8vw,2.6rem);font-weight:800;margin-bottom:10px;
+  letter-spacing:-.02em;
+}
+.page-header p{color:var(--text-soft);font-size:1rem;max-width:600px;margin-inline:auto}
+
+/* Features */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.feature-card{
+  padding:28px 24px;border-radius:var(--radius-lg);
+  background:var(--surface);backdrop-filter:blur(16px);
+  border:1px solid var(--border);box-shadow:var(--shadow-sm);
+  transition:.35s var(--ease);position:relative;overflow:hidden;
+}
+.feature-card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:var(--grad);opacity:0;transition:.35s;
+}
+.feature-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:transparent}
+.feature-card:hover::before{opacity:.08}
+.feature-icon{
+  font-size:1.8rem;width:56px;height:56px;display:grid;place-items:center;
+  border-radius:16px;background:var(--grad);margin-bottom:16px;
+  box-shadow:0 10px 26px rgba(109,40,217,.4);
+  transition:.35s var(--ease);position:relative;
+}
+.feature-card:hover .feature-icon{transform:scale(1.08) rotate(-6deg)}
+.feature-card h3{font-size:1.08rem;font-weight:800;margin-bottom:8px;position:relative}
+.feature-card p{font-size:.9rem;color:var(--text-soft);line-height:1.6;position:relative}
+
+/* Lessons preview */
+.lessons-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-bottom:36px}
+.lesson-card{
+  display:block;padding:24px;border-radius:var(--radius);
+  background:var(--surface);backdrop-filter:blur(16px);
+  border:1px solid var(--border);box-shadow:var(--shadow-sm);
+  transition:.35s var(--ease);position:relative;overflow:hidden;
+}
+.lesson-card::after{
+  content:"";position:absolute;top:0;left:0;width:4px;height:100%;
+  background:var(--grad);transform:scaleY(0);transform-origin:top;
+  transition:transform .35s var(--ease);
+}
+.lesson-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.lesson-card:hover::after{transform:scaleY(1)}
+.lesson-num{
+  font-family:'Inter',sans-serif;font-size:2rem;font-weight:800;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;line-height:1;margin-bottom:12px;opacity:.9;
+}
+.lesson-card h3{font-size:1.02rem;font-weight:800;margin-bottom:6px}
+.lesson-card p{font-size:.86rem;color:var(--text-soft);margin-bottom:14px}
+.lesson-level{display:inline-block;padding:4px 11px;border-radius:99px;font-size:.72rem;font-weight:700}
+.lesson-level.beginner{background:rgba(16,185,129,.18);color:#34d399}
+.lesson-level.intermediate{background:rgba(245,158,11,.2);color:#fbbf24}
+.lesson-level.advanced{background:rgba(251,113,133,.2);color:#fb7185}
+html[data-theme="light"] .lesson-level.beginner{color:#059669}
+html[data-theme="light"] .lesson-level.intermediate{color:#d97706}
+html[data-theme="light"] .lesson-level.advanced{color:#e11d48}
+.center{text-align:center}
+
+/* ============================================================
+   SPEAK BUTTON
+   ============================================================ */
+.speak-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:9px 15px;border-radius:12px;font-size:.85rem;font-weight:600;
+  background:var(--surface);border:1px solid var(--border);
+  backdrop-filter:blur(10px);box-shadow:var(--shadow-sm);
+  transition:.25s var(--ease);
+}
+.speak-btn:hover{transform:translateY(-2px);border-color:var(--primary-3)}
+.speak-btn.speaking{animation:pulseSpeak .8s ease-in-out infinite}
+@keyframes pulseSpeak{
+  0%,100%{box-shadow:0 0 0 0 rgba(139,92,246,.55)}
+  50%{box-shadow:0 0 0 12px rgba(139,92,246,0)}
+}
+.play-btn{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+  font-size:1.1rem;background:var(--grad);color:#fff;
+  box-shadow:0 6px 16px rgba(109,40,217,.35);
+  transition:.25s var(--ease);flex-shrink:0;
+}
+.play-btn:hover{transform:scale(1.08)}
+.play-btn:active{transform:scale(.94)}
+.play-btn.speaking{animation:pulseSpeak .8s ease-in-out infinite}
+
+/* ============================================================
+   FLASHCARD (demo & full)
+   ============================================================ */
+.demo-flashcard-wrap{display:grid;place-items:center;margin-top:10px}
+.demo-flashcard{width:min(330px,90vw);height:220px;perspective:1200px;cursor:pointer}
+.demo-fc-inner{
+  position:relative;width:100%;height:100%;
+  transition:transform .7s var(--ease);transform-style:preserve-3d;
+}
+.demo-flashcard.flipped .demo-fc-inner{transform:rotateY(180deg)}
+.demo-fc-face{
+  position:absolute;inset:0;border-radius:var(--radius-lg);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;text-align:center;box-shadow:var(--shadow-lg);
+}
+.demo-fc-front{background:var(--grad);color:#fff}
+.demo-fc-front .fc-emoji{font-size:2.4rem;margin-bottom:6px}
+.demo-fc-front h3{font-size:1.5rem;font-weight:800}
+.demo-fc-front small{font-family:'Inter',sans-serif;opacity:.9;font-size:.82rem}
+.demo-fc-back{
+  background:var(--surface);backdrop-filter:blur(16px);
+  border:1px solid var(--border);transform:rotateY(180deg);color:var(--text);
+}
+.demo-fc-back h3{font-size:1.1rem;font-weight:800;margin-bottom:6px}
+.demo-fc-back p{font-size:.88rem;color:var(--text-soft)}
+.demo-fc-hint{font-size:.72rem;color:var(--text-mute);margin-top:12px}
+
+/* Flashcards full page */
+.flashcards-main{padding:20px 0 60px}
+.flashcard-controls{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  flex-wrap:wrap;margin-bottom:32px;
+}
+.card-counter{
+  font-family:'Inter',sans-serif;font-weight:700;font-size:.9rem;
+  padding:8px 16px;border-radius:99px;
+  background:var(--surface);border:1px solid var(--border);
+  backdrop-filter:blur(10px);min-width:84px;text-align:center;
+}
+.flashcard-scene{display:grid;place-items:center;perspective:1400px}
+.flashcard{
+  width:min(400px,92vw);height:290px;position:relative;
+  transform-style:preserve-3d;transition:transform .75s var(--ease);cursor:pointer;
+}
+.flashcard.flipped{transform:rotateY(180deg)}
+.flashcard-face{
+  position:absolute;inset:0;border-radius:var(--radius-lg);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px;text-align:center;box-shadow:var(--shadow-lg);
+}
+.flashcard-front{background:var(--grad);color:#fff;gap:8px}
+.flashcard-emoji{font-size:2.8rem;line-height:1}
+.flashcard-word{font-size:2rem;font-weight:800;letter-spacing:-.02em}
+.flashcard-roman{font-family:'Inter',sans-serif;font-size:.95rem;opacity:.9}
+.flashcard-back{
+  background:var(--surface);backdrop-filter:blur(16px);
+  border:1px solid var(--border);transform:rotateY(180deg);
+  color:var(--text);gap:8px;
+}
+.flashcard-back .flashcard-word{font-size:1.3rem}
+.flashcard-example{font-size:.9rem;color:var(--text-soft);line-height:1.55}
+.flashcard-hint{font-size:.72rem;opacity:.7;margin-top:6px}
+.play-btn-lg{width:52px;height:52px;font-size:1.3rem;margin-top:6px}
+.flashcard-back .play-btn-lg{display:none}
+.flashcard-progress{margin-top:28px;max-width:400px;margin-inline:auto}
+.progress-bar{height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.progress-fill{height:100%;width:0;border-radius:99px;background:var(--grad);transition:width .5s var(--ease)}
+
+/* ============================================================
+   LESSON ARTICLES
+   ============================================================ */
+.lessons-main{padding:20px 0 60px;display:flex;flex-direction:column;gap:24px}
+.lesson-article{
+  padding:30px 26px;border-radius:var(--radius-lg);
+  background:var(--surface);backdrop-filter:blur(16px);
+  border:1px solid var(--border);box-shadow:var(--shadow-md);
+}
+.lesson-article-header{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.lesson-badge{
+  display:inline-block;padding:4px 11px;border-radius:99px;
+  font-size:.72rem;font-weight:700;margin-bottom:10px;
+}
+.lesson-badge.beginner{background:rgba(16,185,129,.18);color:#34d399}
+.lesson-badge.intermediate{background:rgba(245,158,11,.2);color:#fbbf24}
+html[data-theme="light"] .lesson-badge.beginner{color:#059669}
+html[data-theme="light"] .lesson-badge.intermediate{color:#d97706}
+.lesson-article-header h2{font-size:1.35rem;font-weight:800;margin-bottom:4px;letter-spacing:-.01em}
+.lesson-sub{color:var(--text-soft);font-size:.9rem}
+.lesson-body p{color:var(--text-soft);margin-bottom:14px;font-size:.94rem}
+.lesson-body strong{color:var(--text);font-weight:700}
+.vocab-list{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.vocab-item{
+  display:flex;align-items:center;gap:14px;
+  padding:13px 15px;border-radius:var(--radius-sm);
+  background:var(--surface-solid);border:1px solid var(--border);
+  transition:.25s var(--ease);
+}
+.vocab-item:hover{border-color:var(--primary-3);box-shadow:var(--shadow-sm)}
+.vocab-word{
+  font-size:1.45rem;font-weight:800;min-width:44px;text-align:center;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;line-height:1;
+}
+.vocab-info{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.vocab-info strong{font-size:.98rem;font-weight:700}
+.vocab-info .roman{font-family:'Inter',sans-serif;font-size:.78rem;color:var(--primary-3);font-weight:500}
+html[data-theme="light"] .vocab-info .roman{color:var(--primary)}
+.vocab-info small{font-size:.78rem;color:var(--text-mute)}
+.tip-box{
+  padding:14px 18px;border-radius:var(--radius-sm);margin:18px 0;
+  background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(251,113,133,.1));
+  border-left:4px solid var(--accent);font-size:.9rem;
+}
+.example-box{
+  padding:18px 20px;border-radius:var(--radius-sm);margin:18px 0;
+  background:linear-gradient(135deg,rgba(109,40,217,.1),rgba(139,92,246,.06));
+  border-left:4px solid var(--primary);
+}
+.example-box p{margin-bottom:10px;font-size:.9rem}
+.example-box p:last-child{margin-bottom:0}
+.example-box .roman{font-family:'Inter',sans-serif;font-size:.78rem;color:var(--text-mute)}
+
+/* ============================================================
+   FILTER
+   ============================================================ */
+.filter-main{padding:20px 0 60px}
+.filter-bar{margin-bottom:30px}
+.search-input{
+  width:100%;padding:15px 20px;border-radius:16px;font-size:.98rem;
+  font-family:inherit;background:var(--surface);border:1.5px solid var(--border);
+  color:var(--text);backdrop-filter:blur(10px);box-shadow:var(--shadow-sm);
+  transition:.25s var(--ease);margin-bottom:14px;
+}
+.search-input:focus{
+  outline:none;border-color:var(--primary-3);
+  box-shadow:0 0 0 4px rgba(139,92,246,.15),var(--shadow-sm);
+}
+.search-input::placeholder{color:var(--text-mute)}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  padding:9px 18px;border-radius:99px;font-size:.86rem;font-weight:600;
+  background:var(--surface);border:1.5px solid var(--border);
+  color:var(--text-soft);backdrop-filter:blur(10px);transition:.25s var(--ease);
+}
+.chip:hover{border-color:var(--primary-3);color:var(--text)}
+.chip.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:var(--shadow-sm)}
+.filter-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.filter-card{
+  padding:22px;border-radius:var(--radius);
+  background:var(--surface);backdrop-filter:blur(16px);
+  border:1px solid var(--border);box-shadow:var(--shadow-sm);
+  transition:.35s var(--ease);
+}
+.filter-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.filter-card h3{font-size:1.05rem;font-weight:800;margin-bottom:6px}
+.filter-card p{font-size:.86rem;color:var(--text-soft);margin-bottom:12px}
+.no-results{text-align:center;padding:50px 20px;font-size:1rem;color:var(--text-mute)}
+
+/* ============================================================
+   AUDIO PAGE
+   ============================================================ */
+.audio-main{padding:20px 0 60px}
+.audio-controls-box{
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+  padding:18px 20px;border-radius:var(--radius);
+  background:var(--surface);backdrop-filter:blur(16px);
+  border:1px solid var(--border);box-shadow:var(--shadow-sm);
+  margin-bottom:30px;
+}
+.audio-controls-box label{
+  font-size:.85rem;font-weight:600;color:var(--text-soft);
+  display:flex;align-items:center;gap:6px;
+}
+.audio-controls-box input[type=range]{accent-color:var(--primary);width:130px}
+.audio-controls-box select{
+  padding:9px 12px;border-radius:11px;font-family:inherit;font-size:.86rem;
+  background:var(--surface-solid);border:1px solid var(--border);color:var(--text);
+}
+.audio-categories{display:flex;flex-direction:column;gap:26px;margin-bottom:34px}
+.audio-group h3{font-size:1.08rem;font-weight:800;margin-bottom:14px}
+.audio-list{display:flex;gap:10px;flex-wrap:wrap}
+.audio-item{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:11px 17px;border-radius:13px;font-size:.9rem;font-weight:600;
+  background:var(--surface);border:1.5px solid var(--border);
+  backdrop-filter:blur(10px);box-shadow:var(--shadow-sm);
+  transition:.25s var(--ease);
+}
+.audio-item:hover{transform:translateY(-3px);border-color:var(--primary-3)}
+.audio-item span{font-size:1rem}
+.audio-own-box{
+  padding:24px;border-radius:var(--radius-lg);
+  background:var(--surface);backdrop-filter:blur(16px);
+  border:1px solid var(--border);box-shadow:var(--shadow-md);
+}
+.audio-own-box h3{font-size:1.08rem;font-weight:800;margin-bottom:14px}
+.own-input-row{display:flex;gap:10px;flex-wrap:wrap}
+.own-input-row input{
+  flex:1;min-width:180px;padding:13px 18px;border-radius:13px;font-size:.95rem;
+  font-family:inherit;background:var(--surface-solid);border:1.5px solid var(--border);
+  color:var(--text);transition:.25s;
+}
+.own-input-row input:focus{
+  outline:none;border-color:var(--primary-3);
+  box-shadow:0 0 0 4px rgba(139,92,246,.15);
+}
+
+/* ============================================================
+   WORKSHEET
+   ============================================================ */
+.worksheet-main{padding:20px 0 60px;display:flex;flex-direction:column;gap:22px}
+.quiz-card{
+  padding:26px 22px;border-radius:var(--radius-lg);
+  background:var(--surface);backdrop-filter:blur(16px);
+  border:1px solid var(--border);box-shadow:var(--shadow-md);
+}
+.quiz-card h3{font-size:1.08rem;font-weight:800;margin-bottom:16px}
+.quiz-options{display:flex;flex-direction:column;gap:9px}
+.quiz-option{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;border-radius:var(--radius-sm);
+  background:var(--surface-solid);border:1.5px solid var(--border);
+  font-size:.92rem;font-weight:500;text-align:left;
+  transition:.25s var(--ease);width:100%;
+}
+.quiz-option:hover{border-color:var(--primary-3);transform:translateX(4px)}
+.quiz-option.correct{
+  background:rgba(16,185,129,.14);border-color:var(--emerald);
+  color:#34d399;font-weight:700;
+}
+.quiz-option.wrong{
+  background:rgba(251,113,133,.14);border-color:var(--rose);
+  color:#fb7185;font-weight:700;
+}
+html[data-theme="light"] .quiz-option.correct{color:#059669}
+html[data-theme="light"] .quiz-option.wrong{color:#e11d48}
+.quiz-feedback{margin-top:12px;font-size:.88rem;font-weight:600;min-height:1.3em}
+.quiz-feedback.ok{color:#34d399}
+.quiz-feedback.bad{color:#fb7185}
+html[data-theme="light"] .quiz-feedback.ok{color:#059669}
+html[data-theme="light"] .quiz-feedback.bad{color:#e11d48}
+.worksheet-score{
+  text-align:center;padding:24px;border-radius:var(--radius-lg);
+  background:var(--grad);color:#fff;box-shadow:var(--shadow-lg);
+  font-size:1.05rem;font-weight:800;
+}
+
+/* ============================================================
+   CTA
+   ============================================================ */
+.cta-section{padding:30px 0 70px}
+.cta-box{
+  text-align:center;padding:56px 32px;border-radius:var(--radius-lg);
+  background:var(--grad);color:#fff;box-shadow:var(--shadow-lg);
+  position:relative;overflow:hidden;
+}
+.cta-box::before{
+  content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+  background:rgba(255,255,255,.15);top:-90px;right:-70px;
+}
+.cta-box::after{
+  content:"";position:absolute;width:200px;height:200px;border-radius:50%;
+  background:rgba(255,255,255,.1);bottom:-70px;left:-50px;
+}
+.cta-box h2{
+  font-family:'Playfair Display','Noto Sans Thai',serif;
+  font-size:clamp(1.5rem,3.2vw,2.3rem);font-weight:800;margin-bottom:12px;
+  position:relative;
+}
+.cta-box p{opacity:.92;margin-bottom:26px;position:relative}
+.cta-box .btn{position:relative}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{
+  background:rgba(15,11,46,.45);backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);padding:50px 0 20px;
+}
+html[data-theme="light"] .footer{background:rgba(255,255,255,.6)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px;margin-bottom:34px}
+.footer-desc{color:var(--text-soft);font-size:.88rem;margin-top:12px;max-width:280px}
+.footer h4{font-size:.9rem;font-weight:800;margin-bottom:14px}
+.footer ul li{margin-bottom:8px}
+.footer ul a{color:var(--text-soft);font-size:.88rem;transition:.25s}
+.footer ul a:hover{color:var(--primary-3);padding-left:4px}
+html[data-theme="light"] .footer ul a:hover{color:var(--primary)}
+.footer-bottom{
+  text-align:center;padding-top:20px;border-top:1px solid var(--border);
+  color:var(--text-mute);font-size:.82rem;
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-visual{height:320px;order:-1}
+  .hero-desc{margin-inline:auto}
+  .hero-stats{justify-content:center}
+  .hero-content{text-align:center}
+  .hero-actions{justify-content:center}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:767px){
+  .container{padding-inline:16px}
+  .section{padding:50px 0}
+  .hero{padding:30px 0 50px}
+  .hero-stats{gap:22px}
+  .stat strong{font-size:1.4rem}
+  .cta-box{padding:40px 22px}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+  .lesson-article{padding:22px 18px}
+  .vocab-item{flex-wrap:wrap;gap:10px}
+  .vocab-word{min-width:40px;font-size:1.3rem}
+  .vocab-info{min-width:calc(100% - 110px)}
+  .flashcard{height:260px}
+  .flashcard-word{font-size:1.7rem}
+  .quiz-card{padding:20px 16px}
+  .page-header{padding:36px 0 20px}
+}
+@media (max-width:420px){
+  .btn{padding:12px 20px;font-size:.9rem}
+  .hero-actions{flex-direction:column;width:100%}
+  .hero-actions .btn{width:100%}
+  .flashcard-controls{gap:8px}
+  .flashcard-controls .btn{padding:9px 13px;font-size:.82rem}
+  .bottom-nav button{font-size:.62rem}
+  .bottom-nav button .bn-emoji{font-size:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .bg-orbs,#particleCanvas{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== LATAR BELAKANG ==================== -->
+<div class="bg-stage"></div>
+<div class="bg-orbs">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+</div>
+<div class="bg-grid"></div>
+<canvas id="particleCanvas"></canvas>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="#utama" class="logo" data-nav="utama">
+      <span class="logo-icon">🇹🇭</span>
+      <span class="logo-text">Thai Untuk<span class="accent">Pelajar</span></span>
+    </a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Tukar tema">🌙</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#utama" data-nav="utama" class="active">Utama</a></li>
+      <li><a href="#pelajaran" data-nav="pelajaran">Pelajaran</a></li>
+      <li><a href="#kad" data-nav="kad">Kad Perkataan</a></li>
+      <li><a href="#audio" data-nav="audio">Sebutan</a></li>
+      <li><a href="#latihan" data-nav="latihan">Latihan</a></li>
+      <li><a href="#cari" data-nav="cari">Cari</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HALAMAN 1: UTAMA
+     ============================================================ -->
+<section class="page active" id="page-utama">
+  <header class="hero" id="utama">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge">✨ Mudah · Seronok · Berkesan</span>
+        <h1>Belajar<span class="gradient-text">Bahasa Thai</span><br>Untuk Pelajar<span class="gradient-text">Malaysia</span></h1>
+        <p class="hero-desc">
+          Kursus bahasa Thai dalam talian yang direka khas untuk pelajar Malaysia.
+          Mula daripada asas sebutan hingga perbualan harian, lengkap dengan
+          audio penutur asli dan kad perkataan interaktif.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-nav="pelajaran">🚀 Mula Belajar</button>
+          <button class="btn btn-outline" id="heroSpeak">🔊 Dengar Contoh</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>24+</strong><span>Pelajaran</span></div>
+          <div class="stat"><strong>200+</strong><span>Perkataan</span></div>
+          <div class="stat"><strong>50+</strong><span>Latihan</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card card-1">
+          <span class="card-emoji">👋</span><p>สวัสดี</p><small>sawasdee</small>
+        </div>
+        <div class="hero-card card-2">
+          <span class="card-emoji">🙏</span><p>ขอบคุณ</p><small>khop khun</small>
+        </div>
+        <div class="hero-card card-3">
+          <span class="card-emoji">🍜</span><p>อร่อย</p><small>aroi</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Kenapa belajar dengan kami</span>
+        <h2>Kelebihan kursus ini</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">🎧</div>
+          <h3>Audio Penutur Asli</h3>
+          <p>Dengar sebutan yang betul daripada penutur asli. Setiap perkataan ada butang audio.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🃏</div>
+          <h3>Kad Perkataan</h3>
+          <p>Hafal perkataan dengan kad flash yang boleh diterbalikkan, lengkap dengan sebutan dan makna.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔍</div>
+          <h3>Cari Pelajaran</h3>
+          <p>Tapis pelajaran mengikut tahap kesukaran, topik atau kata kunci dengan pantas.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">📝</div>
+          <h3>Latihan Interaktif</h3>
+          <p>Uji kefahaman anda dengan latihan interaktif dan jawapan serta-merta.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">📱</div>
+          <h3>Mesra Mudah Alih</h3>
+          <p>Belajar bila-bila masa, di mana-mana sahaja — telefon, tablet atau komputer.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🇲🇾</div>
+          <h3>Direka Untuk Pelajar Malaysia</h3>
+          <p>Kandungan dan penerangan disesuaikan untuk pelajar yang bertutur Bahasa Melayu/Inggeris.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="lessons-preview">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Pelajaran pilihan</span>
+        <h2>Mula belajar hari ini</h2>
+      </div>
+      <div class="lessons-preview">
+        <a class="lesson-card reveal" data-nav="pelajaran">
+          <div class="lesson-num">01</div>
+          <h3>Asas Huruf Thai</h3>
+          <p>Kenali konsonan, vokal dan sebutan asas</p>
+          <span class="lesson-level beginner">Pemula</span>
+        </a>
+        <a class="lesson-card reveal" data-nav="pelajaran">
+          <div class="lesson-num">02</div>
+          <h3>Sapaan & Memperkenalkan Diri</h3>
+          <p>Sawasdee khrap/kha, awak nama apa?</p>
+          <span class="lesson-level beginner">Pemula</span>
+        </a>
+        <a class="lesson-card reveal" data-nav="pelajaran">
+          <div class="lesson-num">03</div>
+          <h3>Nombor & Mengira</h3>
+          <p>Nueng, song, sam... hingga seratus</p>
+          <span class="lesson-level beginner">Pemula</span>
+        </a>
+        <a class="lesson-card reveal" data-nav="pelajaran">
+          <div class="lesson-num">04</div>
+          <h3>Makanan & Memesan</h3>
+          <p>Aroi mak, minta menu</p>
+          <span class="lesson-level intermediate">Sederhana</span>
+        </a>
+      </div>
+      <div class="center reveal">
+        <button class="btn btn-primary" data-nav="pelajaran">Lihat Semua Pelajaran →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flashcard-demo">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Cuba sekarang</span>
+        <h2>Contoh Kad Perkataan</h2>
+      </div>
+      <div class="demo-flashcard-wrap reveal">
+        <div class="demo-flashcard" id="demoFlashcard">
+          <div class="demo-fc-inner">
+            <div class="demo-fc-face demo-fc-front">
+              <span class="fc-emoji">👋</span>
+              <h3>สวัสดี</h3>
+              <small>sawasdee</small>
+            </div>
+            <div class="demo-fc-face demo-fc-back">
+              <h3>Sawasdee / Hello</h3>
+              <p>Sawasdee khrap, gembira berjumpa</p>
+              <span class="demo-fc-hint">Klik untuk balik</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+          <button class="speak-btn" data-say="สวัสดีครับ">🔊 Dengar</button>
+          <button class="btn btn-outline btn-sm" id="flipBtn">🔄 Terbalikkan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section" id="cta">
+    <div class="container">
+      <div class="cta-box reveal">
+        <h2>Bersedia belajar bahasa Thai?</h2>
+        <p>Mula dari pelajaran pertama secara percuma, tanpa pendaftaran</p>
+        <button class="btn btn-light" data-nav="pelajaran">Mula Belajar Sekarang →</button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============================================================
+     HALAMAN 2: PELAJARAN
+     ============================================================ -->
+<section class="page" id="page-pelajaran">
+  <div class="page-header">
+    <div class="container">
+      <h1>📚 Pelajaran Bahasa Thai</h1>
+      <p>Belajar satu demi satu, mula dari asas hingga perbualan harian</p>
+    </div>
+  </div>
+
+  <main class="container lessons-main">
+
+    <article class="lesson-article">
+      <div class="lesson-article-header">
+        <span class="lesson-badge beginner">Pemula</span>
+        <h2>Pelajaran 1: Asas Huruf Thai</h2>
+        <p class="lesson-sub">Kenali 44 konsonan Thai dan vokal asas</p>
+      </div>
+      <div class="lesson-body">
+        <p>Bahasa Thai mempunyai <strong>44 konsonan</strong> dan <strong>32 vokal</strong>, berbeza daripada Bahasa Melayu yang menggunakan huruf Rumi. Mempelajari huruf Thai adalah asas penting.</p>
+        <div class="vocab-list">
+          <div class="vocab-item">
+            <div class="vocab-word">ก</div>
+            <div class="vocab-info"><strong>Ko kai</strong><span class="roman">ko kai</span><small>Bunyi /k/ seperti huruf K</small></div>
+            <button class="play-btn" data-say="ก ไก่" aria-label="Dengar">🔊</button>
+          </div>
+          <div class="vocab-item">
+            <div class="vocab-word">ข</div>
+            <div class="vocab-info"><strong>Kho khai</strong><span class="roman">kho khai</span><small>Bunyi /kh/ berhembus</small></div>
+            <button class="play-btn" data-say="ข ไข่" aria-label="Dengar">🔊</button>
+          </div>
+          <div class="vocab-item">
+            <div class="vocab-word">ค</div>
+            <div class="vocab-info"><strong>Kho khwai</strong><span class="roman">kho khwai</span><small>Bunyi /kʰ/</small></div>
+            <button class="play-btn" data-say="ค ควาย" aria-label="Dengar">🔊</button>
+          </div>
+        </div>
+        <div class="tip-box"><strong>💡 Petua:</strong> Latih sebutan satu demi satu. Dengar audio 🔊 kemudian ulang 3 kali.</div>
+      </div>
+    </article>
+
+    <article class="lesson-article">
+      <div class="lesson-article-header">
+        <span class="lesson-badge beginner">Pemula</span>
+        <h2>Pelajaran 2: Sapaan & Memperkenalkan Diri</h2>
+        <p class="lesson-sub">Sawasdee khrap/kha, awak nama apa?</p>
+      </div>
+      <div class="lesson-body">
+        <p>Sapaan adalah perkara pertama yang perlu dipelajari. Bahasa Thai mempunyai kata akhir mengikut jantina: lelaki menggunakan <strong>khrap</strong>, perempuan menggunakan <strong>kha</strong>.</p>
+        <div class="vocab-list">
+          <div class="vocab-item">
+            <div class="vocab-word">สวัสดี</div>
+            <div class="vocab-info"><strong>Sawasdee</strong><span class="roman">sawasdee</span><small>Salam / Hello</small></div>
+            <button class="play-btn" data-say="สวัสดีครับ" aria-label="Dengar">🔊</button>
+          </div>
+          <div class="vocab-item">
+            <div class="vocab-word">ชื่อ</div>
+            <div class="vocab-info"><strong>Chue</strong><span class="roman">chue</span><small>Nama / Name</small></div>
+            <button class="play-btn" data-say="คุณชื่ออะไร" aria-label="Dengar">🔊</button>
+          </div>
+          <div class="vocab-item">
+            <div class="vocab-word">ขอบคุณ</div>
+            <div class="vocab-info"><strong>Khop khun</strong><span class="roman">khop khun</span><small>Terima kasih</small></div>
+            <button class="play-btn" data-say="ขอบคุณครับ" aria-label="Dengar">🔊</button>
+          </div>
+        </div>
+        <div class="example-box">
+          <p><strong>Contoh dialog:</strong></p>
+          <p>🇹🇭 สวัสดีครับ ผมชื่ออาลี<br><span class="roman">Sawasdee khrap, phom chue Ali.</span><br><small>Salam, nama saya Ali.</small></p>
+          <p>🇹🇭 ยินดีที่ได้รู้จักครับ<br><span class="roman">Yindee thee dai roojak khrap.</span><br><small>Gembira berjumpa dengan anda.</small></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="lesson-article">
+      <div class="lesson-article-header">
+        <span class="lesson-badge beginner">Pemula</span>
+        <h2>Pelajaran 3: Nombor & Mengira</h2>
+        <p class="lesson-sub">Nueng, song, sam... hingga seratus</p>
+      </div>
+      <div class="lesson-body">
+        <div class="vocab-list">
+          <div class="vocab-item"><div class="vocab-word">๑</div><div class="vocab-info"><strong>Nueng</strong><span class="roman">nueng</span><small>1 — Satu</small></div><button class="play-btn" data-say="หนึ่ง" aria-label="Dengar">🔊</button></div>
+          <div class="vocab-item"><div class="vocab-word">๒</div><div class="vocab-info"><strong>Song</strong><span class="roman">song</span><small>2 — Dua</small></div><button class="play-btn" data-say="สอง" aria-label="Dengar">🔊</button></div>
+          <div class="vocab-item"><div class="vocab-word">๓</div><div class="vocab-info"><strong>Sam</strong><span class="roman">sam</span><small>3 — Tiga</small></div><button class="play-btn" data-say="สาม" aria-label="Dengar">🔊</button></div>
+          <div class="vocab-item"><div class="vocab-word">๔</div><div class="vocab-info"><strong>See</strong><span class="roman">see</span><small>4 — Empat</small></div><button class="play-btn" data-say="สี่" aria-label="Dengar">🔊</button></div>
+          <div class="vocab-item"><div class="vocab-word">๕</div><div class="vocab-info"><strong>Ha</strong><span class="roman">ha</span><small>5 — Lima</small></div><button class="play-btn" data-say="ห้า" aria-label="Dengar">🔊</button></div>
+        </div>
+        <div class="tip-box"><strong>💡 Petua:</strong> Cuba kira dari 1 hingga 10 dengan kuat setiap hari untuk mengukuhkan ingatan.</div>
+      </div>
+    </article>
+
+    <article class="lesson-article">
+      <div class="lesson-article-header">
+        <span class="lesson-badge intermediate">Sederhana</span>
+        <h2>Pelajaran 4: Makanan & Memesan</h2>
+        <p class="lesson-sub">Aroi mak, minta menu</p>
+      </div>
+      <div class="lesson-body">
+        <div class="vocab-list">
+          <div class="vocab-item"><div class="vocab-word">🍜</div><div class="vocab-info"><strong>Aroi</strong><span class="roman">aroi</span><small>Sedap / Delicious</small></div><button class="play-btn" data-say="อร่อยมาก" aria-label="Dengar">🔊</button></div>
+          <div class="vocab-item"><div class="vocab-word">🍚</div><div class="vocab-info"><strong>Khao</strong><span class="roman">khao</span><small>Nasi / Rice</small></div><button class="play-btn" data-say="ข้าวผัด" aria-label="Dengar">🔊</button></div>
+          <div class="vocab-item"><div class="vocab-word">📋</div><div class="vocab-info"><strong>Menu</strong><span class="roman">menu</span><small>Menu</small></div><button class="play-btn" data-say="ขอเมนูหน่อย" aria-label="Dengar">🔊</button></div>
+        </div>
+        <div class="example-box">
+          <p><strong>Ayat berguna:</strong></p>
+          <p>🇹🇭 ขอเมนูหน่อยครับ <span class="roman">(Kho menu noi khrap)</span> — Boleh minta menu?</p>
+          <p>🇹🇭 อันนี้อร่อยมาก <span class="roman">(An nee aroi mak)</span> — Ini sangat sedap</p>
+          <p>🇹🇭 เก็บเงินด้วยครับ <span class="roman">(Kep ngern duay khrap)</span> — Boleh minta bil?</p>
+        </div>
+      </div>
+    </article>
+
+  </main>
+</section>
+
+<!-- ============================================================
+     HALAMAN 3: KAD PERKATAAN
+     ============================================================ -->
+<section class="page" id="page-kad">
+  <div class="page-header">
+    <div class="container">
+      <h1>🃏 Kad Perkataan</h1>
+      <p>Klik kad untuk melihat makna, tekan 🔊 untuk mendengar sebutan</p>
+    </div>
+  </div>
+
+  <main class="container flashcards-main">
+    <div class="flashcard-controls">
+      <button class="btn btn-outline btn-sm" id="prevCard">← Sebelum</button>
+      <span class="card-counter" id="cardCounter">1 / 6</span>
+      <button class="btn btn-outline btn-sm" id="nextCard">Seterusnya →</button>
+      <button class="btn btn-primary btn-sm" id="shuffleCard">🔀 Campak</button>
+    </div>
+
+    <div class="flashcard-scene">
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-face flashcard-front">
+          <span class="flashcard-emoji" id="fcEmoji">👋</span>
+          <h2 class="flashcard-word" id="fcWord">สวัสดี</h2>
+          <span class="flashcard-roman" id="fcRoman">sawasdee</span>
+          <button class="play-btn play-btn-lg" id="fcPlay" aria-label="Dengar">🔊</button>
+          <small class="flashcard-hint">Klik untuk lihat makna</small>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <span class="flashcard-emoji" id="fcEmojiBack">👋</span>
+          <h2 class="flashcard-word" id="fcMeaning">Sawasdee / Hello</h2>
+          <p class="flashcard-example" id="fcExample">Sawasdee khrap, gembira berjumpa</p>
+          <small class="flashcard-hint">Klik untuk balik</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard-progress">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </main>
+</section>
+
+<!-- ============================================================
+     HALAMAN 4: SEBUTAN
+     ============================================================ -->
+<section class="page" id="page-audio">
+  <div class="page-header">
+    <div class="container">
+      <h1>🎧 Sebutan Bahasa Thai</h1>
+      <p>Tekan 🔊 untuk mendengar sebutan penutur asli</p>
+    </div>
+  </div>
+
+  <main class="container audio-main">
+    <div class="audio-controls-box">
+      <label for="voiceSpeed">Kelajuan: <span id="speedLabel">1.0x</span></label>
+      <input type="range" id="voiceSpeed" min="0.5" max="1.5" step="0.1" value="1">
+      <label for="voiceSelect">Pilih suara:</label>
+      <select id="voiceSelect"></select>
+      <button class="btn btn-primary btn-sm" id="stopAudio">⏹ Hentikan</button>
+    </div>
+
+    <div class="audio-categories">
+      <div class="audio-group">
+        <h3>👋 Sapaan</h3>
+        <div class="audio-list">
+          <button class="audio-item" data-say="สวัสดีครับ">Sawasdee khrap <span>🔊</span></button>
+          <button class="audio-item" data-say="สวัสดีค่ะ">Sawasdee kha <span>🔊</span></button>
+          <button class="audio-item" data-say="ขอบคุณครับ">Khop khun khrap <span>🔊</span></button>
+          <button class="audio-item" data-say="ยินดีที่ได้รู้จัก">Yindee thee dai roojak <span>🔊</span></button>
+        </div>
+      </div>
+      <div class="audio-group">
+        <h3>🔢 Nombor</h3>
+        <div class="audio-list">
+          <button class="audio-item" data-say="หนึ่ง สอง สาม สี่ ห้า">Nueng song sam see ha <span>🔊</span></button>
+          <button class="audio-item" data-say="หก เจ็ด แปด เก้า สิบ">Hok chet paet kao sip <span>🔊</span></button>
+          <button class="audio-item" data-say="ยี่สิบ หนึ่งร้อย">Yee sip, nueng roi <span>🔊</span></button>
+        </div>
+      </div>
+      <div class="audio-group">
+        <h3>🍜 Makanan</h3>
+        <div class="audio-list">
+          <button class="audio-item" data-say="ข้าวผัด">Khao phat <span>🔊</span></button>
+          <button class="audio-item" data-say="ต้มยำกุ้ง">Tom yam kung <span>🔊</span></button>
+          <button class="audio-item" data-say="ผัดไทย">Phat thai <span>🔊</span></button>
+          <button class="audio-item" data-say="อร่อยมาก">Aroi mak <span>🔊</span></button>
+        </div>
+      </div>
+      <div class="audio-group">
+        <h3>🏫 Di Dalam Kelas</h3>
+        <div class="audio-list">
+          <button class="audio-item" data-say="สวัสดีคุณครู">Sawasdee khun khru <span>🔊</span></button>
+          <button class="audio-item" data-say="ขอโทษครับ">Kho thot khrap <span>🔊</span></button>
+          <button class="audio-item" data-say="เข้าใจหรือไม่">Khao chai rue mai <span>🔊</span></button>
+          <button class="audio-item" data-say="ไม่เข้าใจ">Mai khao chai <span>🔊</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="audio-own-box">
+      <h3>✍️ Taip teks sendiri untuk didengar</h3>
+      <div class="own-input-row">
+        <input type="text" id="ownText" placeholder="Taip dalam bahasa Thai di sini...">
+        <button class="btn btn-primary" id="ownPlay">🔊 Mainkan</button>
+      </div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>💡 Petua:</strong> Untuk sebutan terbaik, gunakan Chrome atau Edge dan pastikan suara Thai (th-TH) dipasang dalam sistem anda.
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ============================================================
+     HALAMAN 5: LATIHAN
+     ============================================================ -->
+<section class="page" id="page-latihan">
+  <div class="page-header">
+    <div class="container">
+      <h1>📝 Latihan</h1>
+      <p>Uji kefahaman anda dengan latihan interaktif — jawapan serta-merta</p>
+    </div>
+  </div>
+  <main class="container worksheet-main" id="worksheetMain"></main>
+</section>
+
+<!-- ============================================================
+     HALAMAN 6: CARI PELAJARAN
+     ============================================================ -->
+<section class="page" id="page-cari">
+  <div class="page-header">
+    <div class="container">
+      <h1>🔍 Cari Pelajaran</h1>
+      <p>Tapis pelajaran mengikut tahap atau topik yang anda minati</p>
+    </div>
+  </div>
+
+  <main class="container filter-main">
+    <div class="filter-bar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Cari pelajaran... contoh: nombor, makanan, sapaan">
+      <div class="filter-chips">
+        <button class="chip active" data-level="all">Semua</button>
+        <button class="chip" data-level="beginner">Pemula</button>
+        <button class="chip" data-level="intermediate">Sederhana</button>
+        <button class="chip" data-level="advanced">Lanjutan</button>
+      </div>
+    </div>
+    <div class="filter-results" id="filterResults"></div>
+    <p class="no-results" id="noResults" hidden>😕 Tiada pelajaran yang sepadan</p>
+  </main>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">
+          <span class="logo-icon">🇹🇭</span>
+          <span class="logo-text">Thai Untuk<span class="accent">Pelajar</span></span>
+        </div>
+        <p class="footer-desc">Laman web belajar bahasa Thai untuk pelajar Malaysia. Mudah, cepat faham.</p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>
+          <li><a data-nav="utama">Utama</a></li>
+          <li><a data-nav="pelajaran">Pelajaran</a></li>
+          <li><a data-nav="kad">Kad Perkataan</a></li>
+          <li><a data-nav="latihan">Latihan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Alatan</h4>
+        <ul>
+          <li><a data-nav="audio">Sebutan</a></li>
+          <li><a data-nav="cari">Cari Pelajaran</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Thai Untuk Pelajar Malaysia. Dibina dengan ❤️ untuk pelajar Malaysia</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== BOTTOM NAV (MOBILE) ==================== -->
+<nav class="bottom-nav" id="bottomNav">
+  <button data-nav="utama" class="active">
+    <span class="bn-emoji">🏠</span>Utama
+  </button>
+  <button data-nav="pelajaran">
+    <span class="bn-emoji">📚</span>Pelajaran
+  </button>
+  <button data-nav="kad">
+    <span class="bn-emoji">🃏</span>Kad
+  </button>
+  <button data-nav="audio">
+    <span class="bn-emoji">🎧</span>Sebutan
+  </button>
+  <button data-nav="latihan">
+    <span class="bn-emoji">📝</span>Latihan
+  </button>
+  <button data-nav="cari">
+    <span class="bn-emoji">🔍</span>Cari
+  </button>
+</nav>
+
+<script>
+/* ============================================================
+   1. TEMA
+   ============================================================ */
+(function initTheme(){
+  const html = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const saved = localStorage.getItem('thai-theme');
+  if(saved) html.setAttribute('data-theme', saved);
+  else if(window.matchMedia('(prefers-color-scheme: light)').matches)
+    html.setAttribute('data-theme','light');
+
+  function syncIcon(){
+    toggle.textContent = html.getAttribute('data-theme') === 'light' ? '🌙' : '☀️';
+  }
+  syncIcon();
+  toggle.addEventListener('click', ()=>{
+    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    localStorage.setItem('thai-theme', next);
+    syncIcon();
+  });
+})();
+
+/* ============================================================
+   2. PAGE NAVIGATION (SPA-style)
+   ============================================================ */
+(function initNavigation(){
+  const pages = {
+    utama:    document.getElementById('page-utama'),
+    pelajaran:document.getElementById('page-pelajaran'),
+    kad:      document.getElementById('page-kad'),
+    audio:    document.getElementById('page-audio'),
+    latihan:  document.getElementById('page-latihan'),
+    cari:     document.getElementById('page-cari')
+  };
+  const navTopLinks = document.querySelectorAll('#navLinks a[data-nav]');
+  const navBottomBtns = document.querySelectorAll('#bottomNav button[data-nav]');
+
+  function show(name){
+    if(!pages[name]) return;
+    Object.entries(pages).forEach(([k,el])=>{
+      el.classList.toggle('active', k === name);
+    });
+    navTopLinks.forEach(a=>a.classList.toggle('active', a.dataset.nav === name));
+    navBottomBtns.forEach(b=>b.classList.toggle('active', b.dataset.nav === name));
+    history.replaceState(null, '', '#'+name);
+    window.scrollTo({top:0, behavior:'instant'});
+    // trigger reveal for new page
+    document.querySelectorAll('.page.active .reveal').forEach(el=>el.classList.add('visible'));
+  }
+
+  document.addEventListener('click', (e)=>{
+    const trigger = e.target.closest('[data-nav]');
+    if(!trigger) return;
+    e.preventDefault();
+    show(trigger.dataset.nav);
+  });
+
+  // Hash routing
+  function fromHash(){
+    const hash = (location.hash || '#utama').replace('#','');
+    if(pages[hash]) show(hash);
+    else show('utama');
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+
+/* ============================================================
+   3. NAVBAR SCROLL
+   ============================================================ */
+(function initNavScroll(){
+  const nav = document.getElementById('navbar');
+  const onScroll = ()=> nav.classList.toggle('scrolled', window.scrollY > 12);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+/* ============================================================
+   4. SCROLL REVEAL
+   ============================================================ */
+(function initReveal(){
+  const items = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    items.forEach(el=>el.classList.add('visible'));
+    return;
+  }
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  items.forEach(el=>io.observe(el));
+})();
+
+/* ============================================================
+   5. SPEECH SYNTHESIS THAI
+   ============================================================ */
+(function initSpeech(){
+  const synth = window.speechSynthesis;
+  let thaiVoice = null;
+
+  function pickThaiVoice(){
+    if(!synth) return;
+    const voices = synth.getVoices();
+    thaiVoice =
+      voices.find(v => v.lang && v.lang.toLowerCase().startsWith('th')) ||
+      voices.find(v => /thai/i.test(v.name)) ||
+      null;
+  }
+  if(synth){ pickThaiVoice(); synth.onvoiceschanged = pickThaiVoice; }
+
+  function speak(text, btn){
+    if(!synth){
+      alert('Pelayar anda tidak menyokong audio bahasa Thai');
+      return;
+    }
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'th-TH';
+    u.rate = 0.95;
+    u.pitch = 1;
+    if(thaiVoice) u.voice = thaiVoice;
+    if(btn){
+      btn.classList.add('speaking');
+      u.onend = ()=> btn.classList.remove('speaking');
+      u.onerror = ()=> btn.classList.remove('speaking');
+    }
+    synth.speak(u);
+  }
+
+  document.addEventListener('click', (e)=>{
+    const btn = e.target.closest('[data-say]');
+    if(!btn) return;
+    speak(btn.getAttribute('data-say'), btn);
+  });
+
+  const heroBtn = document.getElementById('heroSpeak');
+  if(heroBtn){
+    heroBtn.addEventListener('click', ()=>{
+      speak('สวัสดีครับ ยินดีต้อนรับสู่การเรียนภาษาไทย', heroBtn);
+    });
+  }
+
+  window.thaiSpeak = speak;
+  window.addEventListener('beforeunload', ()=> synth && synth.cancel());
+})();
+
+/* ============================================================
+   6. KAD PERKATAAN DEMO (index)
+   ============================================================ */
+(function initFlashcardDemo(){
+  const card = document.getElementById('demoFlashcard');
+  const flipBtn = document.getElementById('flipBtn');
+  if(!card) return;
+  const flip = ()=> card.classList.toggle('flipped');
+  card.addEventListener('click', flip);
+  if(flipBtn) flipBtn.addEventListener('click', (e)=>{ e.stopPropagation(); flip(); });
+})();
+
+/* ============================================================
+   7. KAD PERKATAAN PENUH (halaman kad)
+   ============================================================ */
+(function initFlashcards(){
+  const data = [
+    { emoji:'👋', word:'สวัสดี', roman:'sawasdee', meaning:'Sawasdee / Hello', example:'สวัสดีครับ ยินดีที่ได้รู้จัก', say:'สวัสดีครับ' },
+    { emoji:'🙏', word:'ขอบคุณ', roman:'khop khun', meaning:'Khop khun / Terima kasih', example:'ขอบคุณมากครับ', say:'ขอบคุณครับ' },
+    { emoji:'🍜', word:'อร่อย', roman:'aroi', meaning:'Aroi / Sedap', example:'อาหารนี้อร่อยมาก', say:'อร่อยมาก' },
+    { emoji:'💰', word:'เงิน', roman:'ngern', meaning:'Ngern / Wang', example:'เงินเท่าไหร่ครับ', say:'เงินเท่าไหร่' },
+    { emoji:'🏫', word:'โรงเรียน', roman:'rong rian', meaning:'Rong rian / Sekolah', example:'ฉันไปโรงเรียนทุกวัน', say:'โรงเรียน' },
+    { emoji:'❤️', word:'รัก', roman:'rak', meaning:'Rak / Cinta', example:'ฉันรักคุณ', say:'ฉันรักคุณ' }
+  ];
+
+  let index = 0;
+  let order = data.map((_,i)=>i);
+
+  const el = {
+    card: document.getElementById('flashcard'),
+    emoji: document.getElementById('fcEmoji'),
+    word: document.getElementById('fcWord'),
+    roman: document.getElementById('fcRoman'),
+    meaning: document.getElementById('fcMeaning'),
+    example: document.getElementById('fcExample'),
+    emojiBack: document.getElementById('fcEmojiBack'),
+    play: document.getElementById('fcPlay'),
+    counter: document.getElementById('cardCounter'),
+    progress: document.getElementById('progressFill'),
+    prev: document.getElementById('prevCard'),
+    next: document.getElementById('nextCard'),
+    shuffle: document.getElementById('shuffleCard')
+  };
+  if(!el.card) return;
+
+  function render(){
+    const item = data[order[index]];
+    el.card.classList.remove('flipped');
+    el.emoji.textContent = item.emoji;
+    el.emojiBack.textContent = item.emoji;
+    el.word.textContent = item.word;
+    el.roman.textContent = item.roman;
+    el.meaning.textContent = item.meaning;
+    el.example.textContent = item.example;
+    el.play.setAttribute('data-say', item.say);
+    el.counter.textContent = `${index + 1} / ${order.length}`;
+    el.progress.style.width = ((index + 1) / order.length) * 100 + '%';
+  }
+
+  el.card.addEventListener('click', (e)=>{
+    if(e.target.closest('button')) return;
+    el.card.classList.toggle('flipped');
+  });
+  el.prev.addEventListener('click', ()=>{ index = (index - 1 + order.length) % order.length; render(); });
+  el.next.addEventListener('click', ()=>{ index = (index + 1) % order.length; render(); });
+  el.shuffle.addEventListener('click', ()=>{
+    for(let i = order.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    index = 0;
+    render();
+  });
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowLeft') el.prev.click();
+    if(e.key === 'ArrowRight') el.next.click();
+    if(e.key === ' ' && document.getElementById('page-kad').classList.contains('active')){
+      e.preventDefault(); el.card.classList.toggle('flipped');
+    }
+  });
+
+  render();
+})();
+
+/* ============================================================
+   8. SEBUTAN AUDIO PAGE
+   ============================================================ */
+(function initAudioPage(){
+  const synth = window.speechSynthesis;
+  const speed = document.getElementById('voiceSpeed');
+  const speedLabel = document.getElementById('speedLabel');
+  const voiceSelect = document.getElementById('voiceSelect');
+  const stopBtn = document.getElementById('stopAudio');
+  const ownText = document.getElementById('ownText');
+  const ownPlay = document.getElementById('ownPlay');
+  if(!speed || !voiceSelect) return;
+
+  let thaiVoices = [];
+  function populateVoices(){
+    if(!synth) return;
+    const voices = synth.getVoices();
+    thaiVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('th'));
+    voiceSelect.innerHTML = '';
+    if(thaiVoices.length === 0){
+      const opt = document.createElement('option');
+      opt.textContent = 'Tiada suara Thai dikesan';
+      opt.disabled = true;
+      voiceSelect.appendChild(opt);
+      return;
+    }
+    thaiVoices.forEach((v, i)=>{
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `${v.name} (${v.lang})`;
+      voiceSelect.appendChild(opt);
+    });
+  }
+  if(synth){ populateVoices(); synth.onvoiceschanged = populateVoices; }
+
+  speed.addEventListener('input', ()=>{
+    speedLabel.textContent = parseFloat(speed.value).toFixed(1) + 'x';
+  });
+
+  function speakText(text){
+    if(!synth || !text.trim()) return;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'th-TH';
+    u.rate = parseFloat(speed.value);
+    const idx = parseInt(voiceSelect.value, 10);
+    if(!isNaN(idx) && thaiVoices[idx]) u.voice = thaiVoices[idx];
+    synth.speak(u);
+  }
+
+  // Ganti handler untuk audio-item dalam halaman audio supaya guna kelajuan & suara pilihan
+  document.querySelectorAll('#page-audio .audio-item').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopImmediatePropagation();
+      speakText(btn.getAttribute('data-say'));
+    }, true);
+  });
+
+  if(stopBtn) stopBtn.addEventListener('click', ()=> synth && synth.cancel());
+  if(ownPlay) ownPlay.addEventListener('click', ()=> speakText(ownText.value));
+  if(ownText) ownText.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter') speakText(ownText.value);
+  });
+
+  window.addEventListener('beforeunload', ()=> synth && synth.cancel());
+})();
+
+/* ============================================================
+   9. LATIHAN WORKSHEET
+   ============================================================ */
+(function initWorksheet(){
+  const main = document.getElementById('worksheetMain');
+  if(!main) return;
+
+  const questions = [
+    { q:'Apakah maksud "สวัสดี" (sawasdee)?',
+      options:['Terima kasih','Salam','Selamat tinggal','Maaf'], answer:1 },
+    { q:'Perkataan Thai untuk "sedap" ialah...',
+      options:['อร่อย (aroi)','ข้าว (khao)','น้ำ (nam)','คน (khon)'], answer:0 },
+    { q:'Nombor "ห้า" (ha) dalam bahasa Melayu ialah...',
+      options:['Tiga','Empat','Lima','Enam'], answer:2 },
+    { q:'Kata akhir untuk lelaki dalam bahasa Thai ialah...',
+      options:['ค่ะ (kha)','ครับ (khrap)','นะ (na)','เลย (loei)'], answer:1 },
+    { q:'Apakah maksud "ขอบคุณ" (khop khun)?',
+      options:['Salam','Maaf','Terima kasih','Selamat datang'], answer:2 }
+  ];
+
+  const state = { answered: 0, correct: 0 };
+
+  function renderScore(){
+    if(state.answered === questions.length){
+      const pct = Math.round((state.correct / questions.length) * 100);
+      let msg = 'Cuba lagi!';
+      if(pct === 100) msg = 'Sempurna! 🎉';
+      else if(pct >= 80) msg = 'Sangat baik! 👏';
+      else if(pct >= 60) msg = 'Bagus! 👍';
+      else if(pct >= 40) msg = 'Boleh diperbaiki 💪';
+      return `<div class="worksheet-score">Skor anda: ${state.correct}/${questions.length} (${pct}%) — ${msg}</div>`;
+    }
+    return '';
+  }
+
+  function render(){
+    const cards = questions.map((q, qi)=>{
+      const opts = q.options.map((opt, oi)=>`
+        <button class="quiz-option" data-q="${qi}" data-o="${oi}">${opt}</button>
+      `).join('');
+      return `
+        <div class="quiz-card">
+          <h3>Soalan ${qi + 1}: ${q.q}</h3>
+          <div class="quiz-options">${opts}</div>
+          <div class="quiz-feedback" data-fb="${qi}"></div>
+        </div>
+      `;
+    }).join('');
+
+    main.innerHTML = cards + `<div id="scoreWrap">${renderScore()}</div>`;
+    bind();
+  }
+
+  function bind(){
+    main.querySelectorAll('.quiz-option').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const qi = parseInt(btn.dataset.q, 10);
+        const oi = parseInt(btn.dataset.o, 10);
+        const card = btn.closest('.quiz-card');
+        if(card.dataset.done === '1') return;
+
+        const q = questions[qi];
+        const fb = card.querySelector('.quiz-feedback');
+        const options = card.querySelectorAll('.quiz-option');
+
+        options.forEach((b, i)=>{
+          if(i === q.answer) b.classList.add('correct');
+          else if(i === oi) b.classList.add('wrong');
+        });
+
+        if(oi === q.answer){
+          fb.textContent = '✅ Betul!';
+          fb.className = 'quiz-feedback ok';
+          state.correct++;
+        } else {
+          fb.textContent = '❌ Salah. Jawapan betul: ' + q.options[q.answer];
+          fb.className = 'quiz-feedback bad';
+        }
+
+        card.dataset.done = '1';
+        state.answered++;
+        const scoreWrap = document.getElementById('scoreWrap');
+        if(scoreWrap) scoreWrap.innerHTML = renderScore();
+      });
+    });
+  }
+
+  render();
+})();
+
+/* ============================================================
+   10. CARI PELAJARAN (FILTER)
+   ============================================================ */
+(function initFilter(){
+  const input = document.getElementById('searchInput');
+  const chips = document.querySelectorAll('#page-cari .chip');
+  const results = document.getElementById('filterResults');
+  const noResults = document.getElementById('noResults');
+  if(!input || !results) return;
+
+  const lessons = [
+    { title:'Asas Huruf Thai', desc:'Kenali konsonan, vokal dan sebutan asas', level:'beginner', levelLabel:'Pemula', tags:['huruf','konsonan','vokal','asas'] },
+    { title:'Sapaan & Memperkenalkan Diri', desc:'Sawasdee khrap/kha, awak nama apa?', level:'beginner', levelLabel:'Pemula', tags:['sapaan','nama','perkenalan'] },
+    { title:'Nombor & Mengira', desc:'Nueng, song, sam... hingga seratus', level:'beginner', levelLabel:'Pemula', tags:['nombor','mengira','angka'] },
+    { title:'Makanan & Memesan', desc:'Aroi mak, minta menu', level:'intermediate', levelLabel:'Sederhana', tags:['makanan','restoran','menu'] },
+    { title:'Keluarga & Rakan', desc:'Orang penting dalam hidup anda', level:'intermediate', levelLabel:'Sederhana', tags:['keluarga','rakan','orang'] },
+    { title:'Arah & Perjalanan', desc:'Ke mana awak pergi?', level:'intermediate', levelLabel:'Sederhana', tags:['arah','perjalanan','tempat'] },
+    { title:'Cuaca & Musim', desc:'Panas, sejuk, hujan', level:'intermediate', levelLabel:'Sederhana', tags:['cuaca','musim','hujan'] },
+    { title:'Perbualan Lanjutan', desc:'Bercakap seperti penutur asli', level:'advanced', levelLabel:'Lanjutan', tags:['perbualan','lanjutan','fasih'] }
+  ];
+
+  let activeLevel = 'all';
+  let query = '';
+
+  function cardHTML(l){
+    return `
+      <article class="filter-card">
+        <h3>${l.title}</h3>
+        <p>${l.desc}</p>
+        <span class="lesson-level ${l.level}">${l.levelLabel}</span>
+      </article>
+    `;
+  }
+
+  function render(){
+    const q = query.trim().toLowerCase();
+    const filtered = lessons.filter(l=>{
+      const levelOk = activeLevel === 'all' || l.level === activeLevel;
+      const text = (l.title + ' ' + l.desc + ' ' + l.tags.join(' ')).toLowerCase();
+      const queryOk = !q || text.includes(q);
+      return levelOk && queryOk;
+    });
+
+    if(filtered.length === 0){
+      results.innerHTML = '';
+      noResults.hidden = false;
+    } else {
+      noResults.hidden = true;
+      results.innerHTML = filtered.map(cardHTML).join('');
+    }
+  }
+
+  input.addEventListener('input', (e)=>{ query = e.target.value; render(); });
+  chips.forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      chips.forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      activeLevel = chip.getAttribute('data-level');
+      render();
+    });
+  });
+
+  render();
+})();
+
+/* ============================================================
+   11. ANIMASI PEMBILANG
+   ============================================================ */
+(function initCounters(){
+  const stats = document.querySelectorAll('.hero-stats .stat strong');
+  if(!stats.length) return;
+  const animate = (el)=>{
+    const raw = el.textContent;
+    const num = parseInt(raw, 10);
+    if(isNaN(num)) return;
+    const suffix = raw.replace(/[0-9]/g,'');
+    let cur = 0;
+    const step = Math.max(1, Math.ceil(num / 40));
+    const tick = ()=>{
+      cur += step;
+      if(cur >= num){ el.textContent = num + suffix; return; }
+      el.textContent = cur + suffix;
+      requestAnimationFrame(tick);
+    };
+    tick();
+  };
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ animate(e.target); io.unobserve(e.target); }
+      });
+    }, {threshold:.6});
+    stats.forEach(s=>io.observe(s));
+  } else {
+    stats.forEach(animate);
+  }
+})();
+
+/* ============================================================
+   12. PARTICLE CANVAS
+   ============================================================ */
+(function initParticles(){
+  const canvas = document.getElementById('particleCanvas');
+  if(!canvas) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+
+  const ctx = canvas.getContext('2d');
+  let w, h, dpr;
+  const particles = [];
+  const COLORS = ['#a78bfa','#f472b6','#22d3ee','#fbbf24','#ffffff'];
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width  = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width  = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildParticles();
+  }
+
+  function buildParticles(){
+    particles.length = 0;
+    const count = Math.min(60, Math.floor(window.innerWidth / 24));
+    for(let i = 0; i < count; i++){
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.4,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        alpha: Math.random() * 0.6 + 0.25,
+        twinkle: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, w, h);
+    for(let i = 0; i < particles.length; i++){
+      const p = particles[i];
+      for(let j = i + 1; j < particles.length; j++){
+        const q = particles[j];
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if(dist < 110){
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(167,139,250,${0.12 * (1 - dist/110)})`;
+          ctx.lineWidth = 0.6;
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.stroke();
+        }
+      }
+    }
+    particles.forEach(p=>{
+      p.x += p.vx; p.y += p.vy; p.twinkle += 0.03;
+      if(p.x < 0) p.x = w; if(p.x > w) p.x = 0;
+      if(p.y < 0) p.y = h; if(p.y > h) p.y = 0;
+      const glow = 0.6 + Math.sin(p.twinkle) * 0.4;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha * glow;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 8;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+    });
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+</script>
+</body>
+</html>
