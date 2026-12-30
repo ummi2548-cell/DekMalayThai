@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07051a">
+<title>Sebutan | Thai Untuk Pelajar Malaysia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6d28d9;--primary-2:#8b5cf6;--primary-3:#a78bfa;
+  --accent:#f59e0b;--rose:#fb7185;--emerald:#10b981;--cyan:#22d3ee;
+  --bg:#07051a;--bg-2:#0f0b2e;
+  --surface:rgba(255,255,255,.06);--surface-solid:rgba(255,255,255,.08);
+  --text:#f4f1ff;--text-soft:#b9b3dd;--text-mute:#7c77a6;
+  --border:rgba(167,139,250,.22);
+  --shadow-sm:0 2px 10px rgba(0,0,0,.35);
+  --shadow-md:0 14px 40px rgba(0,0,0,.45);
+  --shadow-lg:0 30px 80px rgba(0,0,0,.55);
+  --grad:linear-gradient(135deg,#6d28d9 0%,#8b5cf6 40%,#f472b6 100%);
+  --radius-sm:14px;--radius:22px;--radius-lg:32px;
+  --ease:cubic-bezier(.22,1,.36,1);--maxw:1200px;
+}
+html[data-theme="light"]{
+  --bg:#f7f5ff;--bg-2:#ffffff;
+  --surface:rgba(255,255,255,.72);--surface-solid:#ffffff;
+  --text:#1e1b3a;--text-soft:#5b5680;--text-mute:#8b86ad;
+  --border:rgba(109,40,217,.14);
+  --shadow-sm:0 2px 8px rgba(109,40,217,.08);
+  --shadow-md:0 12px 32px rgba(109,40,217,.12);
+  --shadow-lg:0 24px 60px rgba(109,40,217,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Noto Sans Thai','Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;min-height:100vh;position:relative;transition:background .5s var(--ease),color .5s var(--ease);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+::selection{background:var(--primary-3);color:#fff}
+
+.bg-stage{position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(1200px 800px at 10% 0%,rgba(109,40,217,.35),transparent 60%),radial-gradient(1000px 700px at 90% 10%,rgba(244,114,182,.22),transparent 60%),radial-gradient(900px 800px at 50% 100%,rgba(34,211,238,.18),transparent 60%),linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);transition:background .5s var(--ease)}
+html[data-theme="light"] .bg-stage{background:radial-gradient(1200px 800px at 10% 0%,rgba(139,92,246,.18),transparent 60%),radial-gradient(1000px 700px at 90% 10%,rgba(244,114,182,.14),transparent 60%),radial-gradient(900px 800px at 50% 100%,rgba(34,211,238,.12),transparent 60%),linear-gradient(180deg,#f7f5ff 0%,#ffffff 100%)}
+.bg-orbs{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen;animation:orbFloat 18s ease-in-out infinite}
+html[data-theme="light"] .orb{mix-blend-mode:multiply;opacity:.35}
+.orb-1{width:460px;height:460px;top:-140px;left:-120px;background:radial-gradient(circle at 30% 30%,#8b5cf6,#6d28d9 60%,transparent 70%)}
+.orb-2{width:380px;height:380px;top:20%;right:-120px;background:radial-gradient(circle at 30% 30%,#f472b6,#fb7185 60%,transparent 70%);animation-delay:-4s}
+.orb-3{width:420px;height:420px;bottom:-160px;left:20%;background:radial-gradient(circle at 30% 30%,#22d3ee,#3b82f6 60%,transparent 70%);animation-delay:-8s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(60px,-40px) scale(1.1)}50%{transform:translate(-40px,50px) scale(.95)}75%{transform:translate(30px,30px) scale(1.05)}}
+.bg-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:linear-gradient(rgba(167,139,250,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.08) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,#000 40%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at center,#000 40%,transparent 85%)}
+#particleCanvas{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.7}
+.container{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:24px}
+
+.navbar{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);background:rgba(15,11,46,.55);border-bottom:1px solid var(--border);transition:box-shadow .3s,background .5s}
+html[data-theme="light"] .navbar{background:rgba(255,255,255,.65)}
+.navbar.scrolled{box-shadow:var(--shadow-md)}
+.nav-container{display:flex;align-items:center;justify-content:space-between;gap:12px;height:70px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
+.logo-icon{font-size:1.4rem;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--grad);box-shadow:0 8px 22px rgba(109,40,217,.5);animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.logo-text{white-space:nowrap}
+.accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.theme-toggle{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(10px);transition:.25s var(--ease)}
+.theme-toggle:hover{transform:translateY(-2px) rotate(15deg);box-shadow:var(--shadow-md)}
+.nav-links{display:none}
+@media (min-width:768px){
+  .nav-links{display:flex;align-items:center;gap:4px}
+  .nav-links a{padding:9px 14px;border-radius:11px;font-weight:500;font-size:.9rem;color:var(--text-soft);transition:.25s var(--ease);position:relative}
+  .nav-links a:hover{color:var(--text);background:rgba(139,92,246,.14)}
+  .nav-links a.active{color:#fff;font-weight:700}
+  html[data-theme="light"] .nav-links a.active{color:var(--primary)}
+}
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(15,11,46,.92);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:8px 6px calc(8px + env(safe-area-inset-bottom));grid-template-columns:repeat(5,1fr);gap:2px}
+html[data-theme="light"] .bottom-nav{background:rgba(255,255,255,.95)}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;font-size:.68rem;font-weight:600;color:var(--text-mute);transition:.25s var(--ease)}
+.bottom-nav a .bn-emoji{font-size:1.3rem;line-height:1}
+.bottom-nav a.active{color:var(--primary-3);background:rgba(139,92,246,.14)}
+html[data-theme="light"] .bottom-nav a.active{color:var(--primary)}
+@media (max-width:767px){.bottom-nav{display:grid}body{padding-bottom:78px}}
+
+.page-header{padding:50px 0 30px;text-align:center;background:linear-gradient(180deg,transparent,rgba(139,92,246,.06))}
+.page-header h1{font-family:'Playfair Display','Noto Sans Thai',serif;font-size:clamp(1.7rem,3.8vw,2.6rem);font-weight:800;margin-bottom:10px;letter-spacing:-.02em}
+.page-header p{color:var(--text-soft);font-size:1rem;max-width:600px;margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:16px;font-weight:700;font-size:.97rem;transition:.3s var(--ease);white-space:nowrap}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 30px rgba(109,40,217,.5)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(109,40,217,.65)}
+.btn-sm{padding:10px 18px;font-size:.86rem;border-radius:12px}
+
+.audio-main{padding:20px 0 60px}
+.audio-controls-box{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:18px 20px;border-radius:var(--radius);background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:var(--shadow-sm);margin-bottom:30px}
+.audio-controls-box label{font-size:.85rem;font-weight:600;color:var(--text-soft);display:flex;align-items:center;gap:6px}
+.audio-controls-box input[type=range]{accent-color:var(--primary);width:130px}
+.audio-controls-box select{padding:9px 12px;border-radius:11px;font-family:inherit;font-size:.86rem;background:var(--surface-solid);border:1px solid var(--border);color:var(--text)}
+.audio-categories{display:flex;flex-direction:column;gap:26px;margin-bottom:34px}
+.audio-group h3{font-size:1.08rem;font-weight:800;margin-bottom:14px}
+.audio-list{display:flex;gap:10px;flex-wrap:wrap}
+.audio-item{display:inline-flex;align-items:center;gap:6px;padding:11px 17px;border-radius:13px;font-size:.9rem;font-weight:600;background:var(--surface);border:1.5px solid var(--border);backdrop-filter:blur(10px);box-shadow:var(--shadow-sm);transition:.25s var(--ease)}
+.audio-item:hover{transform:translateY(-3px);border-color:var(--primary-3)}
+.audio-item span{font-size:1rem}
+.audio-own-box{padding:24px;border-radius:var(--radius-lg);background:var(--surface);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:var(--shadow-md)}
+.audio-own-box h3{font-size:1.08rem;font-weight:800;margin-bottom:14px}
+.own-input-row{display:flex;gap:10px;flex-wrap:wrap}
+.own-input-row input{flex:1;min-width:180px;padding:13px 18px;border-radius:13px;font-size:.95rem;font-family:inherit;background:var(--surface-solid);border:1.5px solid var(--border);color:var(--text);transition:.25s}
+.own-input-row input:focus{outline:none;border-color:var(--primary-3);box-shadow:0 0 0 4px rgba(139,92,246,.15)}
+.tip-box{padding:14px 18px;border-radius:var(--radius-sm);margin:18px 0;background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(251,113,133,.1));border-left:4px solid var(--accent);font-size:.9rem}
+
+.footer{background:rgba(15,11,46,.45);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:50px 0 20px}
+html[data-theme="light"] .footer{background:rgba(255,255,255,.6)}
+.footer-bottom{text-align:center;padding-top:20px;border-top:1px solid var(--border);color:var(--text-mute);font-size:.82rem}
+
+@media (max-width:767px){
+  .container{padding-inline:16px}
+  .page-header{padding:36px 0 20px}
+  .audio-own-box{padding:20px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .bg-orbs,#particleCanvas{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-stage"></div>
+<div class="bg-orbs">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+</div>
+<div class="bg-grid"></div>
+<canvas id="particleCanvas"></canvas>
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🇹🇭</span>
+      <span class="logo-text">Thai Untuk<span class="accent">Pelajar</span></span>
+    </a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Tukar tema">🌙</button>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Utama</a></li>
+      <li><a href="pelajaran.html">Pelajaran</a></li>
+      <li><a href="kad-perkataan.html">Kad Perkataan</a></li>
+      <li><a href="sebutan.html" class="active">Sebutan</a></li>
+      <li><a href="latihan.html">Latihan</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <h1>🎧 Sebutan Bahasa Thai</h1>
+    <p>Tekan 🔊 untuk mendengar sebutan penutur asli</p>
+  </div>
+</div>
+
+<main class="container audio-main">
+  <div class="audio-controls-box">
+    <label for="voiceSpeed">Kelajuan: <span id="speedLabel">1.0x</span></label>
+    <input type="range" id="voiceSpeed" min="0.5" max="1.5" step="0.1" value="1">
+    <label for="voiceSelect">Pilih suara:</label>
+    <select id="voiceSelect"></select>
+    <button class="btn btn-primary btn-sm" id="stopAudio">⏹ Hentikan</button>
+  </div>
+
+  <div class="audio-categories">
+    <div class="audio-group">
+      <h3>👋 Sapaan</h3>
+      <div class="audio-list">
+        <button class="audio-item" data-say="สวัสดีครับ">Sawasdee khrap <span>🔊</span></button>
+        <button class="audio-item" data-say="สวัสดีค่ะ">Sawasdee kha <span>🔊</span></button>
+        <button class="audio-item" data-say="ขอบคุณครับ">Khop khun khrap <span>🔊</span></button>
+        <button class="audio-item" data-say="ยินดีที่ได้รู้จัก">Yindee thee dai roojak <span>🔊</span></button>
+      </div>
+    </div>
+    <div class="audio-group">
+      <h3>🔢 Nombor</h3>
+      <div class="audio-list">
+        <button class="audio-item" data-say="หนึ่ง สอง สาม สี่ ห้า">Nueng song sam see ha <span>🔊</span></button>
+        <button class="audio-item" data-say="หก เจ็ด แปด เก้า สิบ">Hok chet paet kao sip <span>🔊</span></button>
+        <button class="audio-item" data-say="ยี่สิบ หนึ่งร้อย">Yee sip, nueng roi <span>🔊</span></button>
+      </div>
+    </div>
+    <div class="audio-group">
+      <h3>🍜 Makanan</h3>
+      <div class="audio-list">
+        <button class="audio-item" data-say="ข้าวผัด">Khao phat <span>🔊</span></button>
+        <button class="audio-item" data-say="ต้มยำกุ้ง">Tom yam kung <span>🔊</span></button>
+        <button class="audio-item" data-say="ผัดไทย">Phat thai <span>🔊</span></button>
+        <button class="audio-item" data-say="อร่อยมาก">Aroi mak <span>🔊</span></button>
+      </div>
+    </div>
+    <div class="audio-group">
+      <h3>🏫 Di Dalam Kelas</h3>
+      <div class="audio-list">
+        <button class="audio-item" data-say="สวัสดีคุณครู">Sawasdee khun khru <span>🔊</span></button>
+        <button class="audio-item" data-say="ขอโทษครับ">Kho thot khrap <span>🔊</span></button>
+        <button class="audio-item" data-say="เข้าใจหรือไม่">Khao chai rue mai <span>🔊</span></button>
+        <button class="audio-item" data-say="ไม่เข้าใจ">Mai khao chai <span>🔊</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="audio-own-box">
+    <h3>✍️ Taip teks sendiri untuk didengar</h3>
+    <div class="own-input-row">
+      <input type="text" id="ownText" placeholder="Taip dalam bahasa Thai di sini...">
+      <button class="btn btn-primary" id="ownPlay">🔊 Mainkan</button>
+    </div>
+    <div class="tip-box">
+      <strong>💡 Petua:</strong> Untuk sebutan terbaik, gunakan Chrome atau Edge dan pastikan suara Thai (th-TH) dipasang dalam sistem anda.
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2025 Thai Untuk Pelajar Malaysia. Dibina dengan ❤️ untuk pelajar Malaysia</p>
+    </div>
+  </div>
+</footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="bn-emoji">🏠</span>Utama</a>
+  <a href="pelajaran.html"><span class="bn-emoji">📚</span>Pelajaran</a>
+  <a href="kad-perkataan.html"><span class="bn-emoji">🃏</span>Kad</a>
+  <a href="sebutan.html" class="active"><span class="bn-emoji">🎧</span>Sebutan</a>
+  <a href="latihan.html"><span class="bn-emoji">📝</span>Latihan</a>
+</nav>
+
+<script>
+/* TEMA */
+(function(){
+  const html=document.documentElement,toggle=document.getElementById('themeToggle');
+  const saved=localStorage.getItem('thai-theme');
+  if(saved) html.setAttribute('data-theme',saved);
+  else if(window.matchMedia('(prefers-color-scheme: light)').matches) html.setAttribute('data-theme','light');
+  function sync(){toggle.textContent=html.getAttribute('data-theme')==='light'?'🌙':'☀️'}
+  sync();
+  toggle.addEventListener('click',()=>{
+    const next=html.getAttribute('data-theme')==='light'?'dark':'light';
+    html.setAttribute('data-theme',next);localStorage.setItem('thai-theme',next);sync();
+  });
+})();
+
+/* NAVBAR SCROLL */
+(function(){
+  const nav=document.getElementById('navbar');
+  const on=()=>nav.classList.toggle('scrolled',window.scrollY>12);
+  window.addEventListener('scroll',on,{passive:true});on();
+})();
+
+/* AUDIO PAGE */
+(function(){
+  const synth=window.speechSynthesis;
+  const speed=document.getElementById('voiceSpeed');
+  const speedLabel=document.getElementById('speedLabel');
+  const voiceSelect=document.getElementById('voiceSelect');
+  const stopBtn=document.getElementById('stopAudio');
+  const ownText=document.getElementById('ownText');
+  const ownPlay=document.getElementById('ownPlay');
+  if(!speed||!voiceSelect)return;
+
+  let thaiVoices=[];
+  function populate(){
+    if(!synth)return;
+    const vs=synth.getVoices();
+    thaiVoices=vs.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('th'));
+    voiceSelect.innerHTML='';
+    if(thaiVoices.length===0){
+      const o=document.createElement('option');
+      o.textContent='Tiada suara Thai dikesan';o.disabled=true;
+      voiceSelect.appendChild(o);return;
+    }
+    thaiVoices.forEach((v,i)=>{
+      const o=document.createElement('option');
+      o.value=i;o.textContent=`${v.name} (${v.lang})`;
+      voiceSelect.appendChild(o);
+    });
+  }
+  if(synth){populate();synth.onvoiceschanged=populate;}
+
+  speed.addEventListener('input',()=>{
+    speedLabel.textContent=parseFloat(speed.value).toFixed(1)+'x';
+  });
+
+  function speakText(text){
+    if(!synth||!text.trim())return;
+    synth.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='th-TH';u.rate=parseFloat(speed.value);
+    const idx=parseInt(voiceSelect.value,10);
+    if(!isNaN(idx)&&thaiVoices[idx])u.voice=thaiVoices[idx];
+    synth.speak(u);
+  }
+
+  document.querySelectorAll('.audio-item').forEach(btn=>{
+    btn.addEventListener('click',(e)=>{
+      e.stopImmediatePropagation();
+      speakText(btn.getAttribute('data-say'));
+    },true);
+  });
+
+  if(stopBtn)stopBtn.addEventListener('click',()=>synth&&synth.cancel());
+  if(ownPlay)ownPlay.addEventListener('click',()=>speakText(ownText.value));
+  if(ownText)ownText.addEventListener('keydown',(e)=>{if(e.key==='Enter')speakText(ownText.value);});
+  window.addEventListener('beforeunload',()=>synth&&synth.cancel());
+})();
+
+/* PARTICLES */
+(function(){
+  const canvas=document.getElementById('particleCanvas');if(!canvas)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const ctx=canvas.getContext('2d');let w,h,dpr;const particles=[];
+  const COLORS=['#a78bfa','#f472b6','#22d3ee','#fbbf24','#ffffff'];
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    w=window.innerWidth;h=window.innerHeight;
+    canvas.width=w*dpr;canvas.height=h*dpr;
+    canvas.style.width=w+'px';canvas.style.height=h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);build();
+  }
+  function build(){
+    particles.length=0;
+    const count=Math.min(60,Math.floor(window.innerWidth/24));
+    for(let i=0;i<count;i++){
+      particles.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.4,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,color:COLORS[Math.floor(Math.random()*COLORS.length)],alpha:Math.random()*.6+.25,twinkle:Math.random()*Math.PI*2});
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    for(let i=0;i<particles.length;i++){
+      const p=particles[i];
+      for(let j=i+1;j<particles.length;j++){
+        const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<110){ctx.beginPath();ctx.strokeStyle=`rgba(167,139,250,${.12*(1-d/110)})`;ctx.lineWidth=.6;ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+      }
+    }
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.twinkle+=.03;
+      if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+      const glow=.6+Math.sin(p.twinkle)*.4;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.color;ctx.globalAlpha=p.alpha*glow;
+      ctx.shadowColor=p.color;ctx.shadowBlur=8;ctx.fill();
+      ctx.globalAlpha=1;ctx.shadowBlur=0;
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize);resize();draw();
+})();
+</script>
+</body>
+</html>
